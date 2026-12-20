@@ -17,6 +17,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+analysis = ["matplotlib>=3.8", "jupyter", "ipykernel", "nbconvert"]
 
 [project.scripts]
 nbp-pipeline = "nbp_pipeline.pipeline:main"

@@ -18,6 +18,23 @@ No server, no database to host and no cost: the pipeline runs on **GitHub Action
 
 ---
 
+## Analysis: 25 years of the Polish zloty
+
+The notebook [`notebooks/fx_analysis.ipynb`](notebooks/fx_analysis.ipynb) (pandas + matplotlib) uses the collected
+history to look at how the zloty behaved against the major currencies, how hard each crisis hit it, and how much of the
+rise in the gold price in PLN is really a weaker zloty.
+
+Key findings (data to 18 Dec 2026):
+
+- **The Swiss franc doubled** against the zloty since 2002 (+100%); the euro rose ~25%, and the pound is cheaper than in 2002.
+- **The 2008–09 crisis was the worst episode by far:** the dollar became 84% and the franc 59% more expensive within seven months.
+- **The largest one-day move in 25 years** is CHF +15.3% on 15 Jan 2015 (Swiss central bank removed the EUR/CHF floor).
+- **All major currencies move together against PLN** (correlation 0.62–0.82), so spreading savings across EUR/USD/CHF reduces currency risk only partly.
+- **Gold rose ×2.2 in USD but ×3.0 in PLN** since 2013: the difference is the dollar becoming ~35% more expensive against the zloty.
+
+![Crisis impact](notebooks/figures/03_crisis_impact.png)
+![Gold in PLN vs USD](notebooks/figures/07_gold_pln_vs_usd.png)
+
 ## Architecture
 
 ```mermaid
@@ -87,6 +104,9 @@ nbp-pipeline                                 # incremental update
 nbp-pipeline --full-refresh                  # rebuild everything from 2002
 nbp-pipeline --database data/nbp.duckdb      # also save a DuckDB file for ad-hoc SQL
 pytest                                       # 31 offline tests
+
+pip install -e ".[analysis]"                 # notebook dependencies
+jupyter lab notebooks/fx_analysis.ipynb
 ```
 
 ## Project structure
@@ -94,6 +114,7 @@ pytest                                       # 31 offline tests
 ```
 ├── .github/workflows/   update-data.yml (daily schedule), tests.yml (CI)
 ├── data/                stored data and exports (updated by the pipeline)
+├── notebooks/           analysis notebook + exported figures
 ├── sql/                 SQL analytics models (DuckDB)
 ├── src/nbp_pipeline/    extract · transform · validate · load · reference · export · pipeline
 └── tests/               pytest suite (no network needed)
