@@ -28,7 +28,7 @@ Key findings (data to 18 Dec 2026):
 
 - **The Swiss franc doubled** against the zloty since 2002 (+100%); the euro rose ~25%, and the pound is cheaper than in 2002.
 - **The 2008–09 crisis was the worst episode by far:** the dollar became 84% and the franc 59% more expensive within seven months.
-- **The largest one-day move in 25 years** is CHF +15.3% on 15 Jan 2015 (Swiss central bank removed the EUR/CHF floor).
+- **The largest one-day move in 25 years** is CHF +16.5% on 15 Jan 2015 (Swiss central bank removed the EUR/CHF floor).
 - **All major currencies move together against PLN** (correlation 0.62–0.82), so spreading savings across EUR/USD/CHF reduces currency risk only partly.
 - **Gold rose ×2.2 in USD but ×3.0 in PLN** since 2013: the difference is the dollar becoming ~35% more expensive against the zloty.
 
