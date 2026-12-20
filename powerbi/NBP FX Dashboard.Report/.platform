@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "NBP FX Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "34ea68a3-8938-4b62-ba82-66aa5c25089a"
+  }
+}

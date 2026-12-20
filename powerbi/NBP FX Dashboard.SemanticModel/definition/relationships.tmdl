@@ -1,0 +1,16 @@
+relationship fx_daily_date
+	fromColumn: 'FX Daily'.date
+	toColumn: Date.Date
+
+relationship fx_daily_currency
+	fromColumn: 'FX Daily'.code
+	toColumn: Currency.code
+
+relationship gold_daily_date
+	fromColumn: 'Gold Daily'.date
+	toColumn: Date.Date
+
+relationship fx_yearly_currency
+	fromColumn: 'FX Yearly'.code
+	toColumn: Currency.code
+

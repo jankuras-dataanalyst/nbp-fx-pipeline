@@ -1,0 +1,120 @@
+table 'Gold Daily'
+	lineageTag: 4d65850a-ea9e-4af8-a1d6-c9d8335abfc7
+
+	measure 'Gold Last Date' = MAX('Gold Daily'[date])
+		formatString: yyyy-mm-dd
+		displayFolder: Gold
+		lineageTag: 4747fd08-a152-413a-9e4f-077b8c83c608
+
+	measure 'Gold PLN per g' =
+			VAR LastDay = [Gold Last Date]
+			RETURN
+			    CALCULATE(AVERAGE('Gold Daily'[price_pln_per_g]), REMOVEFILTERS('Date'), 'Date'[Date] = LastDay)
+		formatString: #,0.00
+		displayFolder: Gold
+		lineageTag: fb7e2fec-42b9-48f4-98e1-dd3207253e37
+
+	measure 'Gold USD per oz' =
+			VAR LastDay = [Gold Last Date]
+			RETURN
+			    CALCULATE(AVERAGE('Gold Daily'[price_usd_per_troy_oz]), REMOVEFILTERS('Date'), 'Date'[Date] = LastDay)
+		formatString: #,0
+		displayFolder: Gold
+		lineageTag: 3a38dd7e-fd0c-4f14-8367-ff6268ea1895
+
+	measure 'Gold Change PLN %' =
+			VAR FirstDay = MIN('Gold Daily'[date])
+			VAR LastDay = MAX('Gold Daily'[date])
+			VAR StartPrice = CALCULATE(AVERAGE('Gold Daily'[price_pln_per_g]), REMOVEFILTERS('Date'), 'Date'[Date] = FirstDay)
+			VAR EndPrice = CALCULATE(AVERAGE('Gold Daily'[price_pln_per_g]), REMOVEFILTERS('Date'), 'Date'[Date] = LastDay)
+			RETURN
+			    IF(NOT ISBLANK(StartPrice), DIVIDE(EndPrice, StartPrice) - 1)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Gold
+		lineageTag: 825f6972-a07e-4ee4-8bf0-5cf41694f05e
+
+	measure 'Gold Change USD %' =
+			VAR FirstDay = MIN('Gold Daily'[date])
+			VAR LastDay = MAX('Gold Daily'[date])
+			VAR StartPrice = CALCULATE(AVERAGE('Gold Daily'[price_usd_per_g]), REMOVEFILTERS('Date'), 'Date'[Date] = FirstDay)
+			VAR EndPrice = CALCULATE(AVERAGE('Gold Daily'[price_usd_per_g]), REMOVEFILTERS('Date'), 'Date'[Date] = LastDay)
+			RETURN
+			    IF(NOT ISBLANK(StartPrice), DIVIDE(EndPrice, StartPrice) - 1)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Gold
+		lineageTag: 705079f8-1f8b-4d3d-8733-cfd4f217653d
+
+	/// Part of the gold return in PLN that comes from the zloty moving against the dollar.
+	measure 'Zloty Effect' = [Gold Change PLN %] - [Gold Change USD %]
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Gold
+		lineageTag: e564eba0-f139-4d88-be4d-8a181c87ef4b
+
+	measure 'Gold Index PLN' =
+			VAR FirstDay = CALCULATE(MIN('Gold Daily'[date]), ALLSELECTED('Date'))
+			VAR BasePrice = CALCULATE(AVERAGE('Gold Daily'[price_pln_per_g]), REMOVEFILTERS('Date'), 'Date'[Date] = FirstDay)
+			RETURN
+			    DIVIDE(AVERAGE('Gold Daily'[price_pln_per_g]), BasePrice) * 100
+		formatString: 0.0
+		displayFolder: Gold
+		lineageTag: 02cce689-ac7a-4aa8-9901-b052cc96b44e
+
+	measure 'Gold Index USD' =
+			VAR FirstDay = CALCULATE(MIN('Gold Daily'[date]), ALLSELECTED('Date'))
+			VAR BasePrice = CALCULATE(AVERAGE('Gold Daily'[price_usd_per_g]), REMOVEFILTERS('Date'), 'Date'[Date] = FirstDay)
+			RETURN
+			    DIVIDE(AVERAGE('Gold Daily'[price_usd_per_g]), BasePrice) * 100
+		formatString: 0.0
+		displayFolder: Gold
+		lineageTag: cbc2d279-e2a1-4f64-ad31-7c88600258d9
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: f0ce9724-6e76-4962-8416-64f96684c03a
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column price_pln_per_g
+		dataType: double
+		formatString: #,0.00
+		lineageTag: 1d01930f-0b38-4a8b-ad72-97fa47eb7589
+		summarizeBy: none
+		sourceColumn: price_pln_per_g
+
+	column price_eur_per_g
+		dataType: double
+		formatString: #,0.00
+		lineageTag: ed564c8c-4db9-48e2-8bac-a58790d8c3db
+		summarizeBy: none
+		sourceColumn: price_eur_per_g
+
+	column price_usd_per_g
+		dataType: double
+		formatString: #,0.00
+		lineageTag: d49e725b-261e-4c6e-b02b-8b95de83094e
+		summarizeBy: none
+		sourceColumn: price_usd_per_g
+
+	column price_usd_per_troy_oz
+		dataType: double
+		formatString: #,0
+		lineageTag: bd030f5b-a0fb-4ed8-b39c-6d68647d6308
+		summarizeBy: none
+		sourceColumn: price_usd_per_troy_oz
+
+	partition 'Gold Daily' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(BaseUrl & "fact_gold_daily.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"date", type date}, {"price_pln_per_g", type number}, {"price_eur_per_g", type number}, {"price_usd_per_g", type number}, {"price_usd_per_troy_oz", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

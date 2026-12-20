@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "ov_rate_eur",
+  "position": {
+    "x": 20,
+    "y": 86,
+    "z": 2000,
+    "height": 96,
+    "width": 298,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FX Daily"
+                    }
+                  },
+                  "Property": "EUR Rate"
+                }
+              },
+              "queryRef": "FX Daily.EUR Rate",
+              "nativeQueryRef": "EUR Rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'EUR / PLN'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "78d12b6cbd27b99d17e1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FX Daily"
+              }
+            },
+            "Property": "EUR Rate"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

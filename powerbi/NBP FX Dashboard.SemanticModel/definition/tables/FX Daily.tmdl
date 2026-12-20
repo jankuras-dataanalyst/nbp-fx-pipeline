@@ -1,0 +1,199 @@
+table 'FX Daily'
+	lineageTag: 173a30a2-3542-4d30-ba90-a5608a1e367a
+
+	/// Average NBP mid rate (PLN per 1 unit) in the current filter context.
+	measure Rate = AVERAGE('FX Daily'[mid])
+		formatString: 0.0000
+		displayFolder: FX
+		lineageTag: bb5df03c-3b81-475d-b039-714f8acc7a1e
+
+	/// Rate restricted to EUR, USD, CHF and GBP.
+	measure 'Rate (majors)' = CALCULATE([Rate], KEEPFILTERS(Currency[is_major] = TRUE()))
+		formatString: 0.0000
+		displayFolder: FX
+		lineageTag: 54adf3c5-7a41-4bd7-b341-3c18370743ba
+
+	measure 'Last Date' = MAX('FX Daily'[date])
+		formatString: yyyy-mm-dd
+		displayFolder: FX
+		lineageTag: d30cddab-fe0c-4bfa-ad52-9d4e1d55c484
+
+	/// Rate on the last NBP table within the selected period.
+	measure 'Latest Rate' =
+			VAR LastDay = [Last Date]
+			RETURN
+			    CALCULATE(AVERAGE('FX Daily'[mid]), REMOVEFILTERS('Date'), 'Date'[Date] = LastDay)
+		formatString: 0.0000
+		displayFolder: FX
+		lineageTag: 80462ae6-124a-4a81-9280-4879312dac36
+
+	measure 'Previous Rate' =
+			VAR LastDay = [Last Date]
+			VAR PrevDay = CALCULATE(MAX('FX Daily'[date]), REMOVEFILTERS('Date'), 'Date'[Date] < LastDay)
+			RETURN
+			    CALCULATE(AVERAGE('FX Daily'[mid]), REMOVEFILTERS('Date'), 'Date'[Date] = PrevDay)
+		formatString: 0.0000
+		displayFolder: FX
+		lineageTag: d0b39a34-6482-4a3f-a5c7-9b46727a3c68
+
+	measure 'Change 1D %' =
+			VAR Ratio = DIVIDE([Latest Rate], [Previous Rate])
+			RETURN
+			    IF(NOT ISBLANK(Ratio), Ratio - 1)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: FX
+		lineageTag: 12c84f23-3530-40d1-9368-7bf8e89582c7
+
+	measure 'Change 1M %' =
+			VAR LastDay = [Last Date]
+			VAR RefDay = CALCULATE(MAX('FX Daily'[date]), REMOVEFILTERS('Date'), 'Date'[Date] <= EDATE(LastDay, -1))
+			VAR RefRate = CALCULATE(AVERAGE('FX Daily'[mid]), REMOVEFILTERS('Date'), 'Date'[Date] = RefDay)
+			VAR Ratio = DIVIDE([Latest Rate], RefRate)
+			RETURN
+			    IF(NOT ISBLANK(Ratio), Ratio - 1)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: FX
+		lineageTag: 617171a8-f3d9-4c15-8440-34187185a6bb
+
+	measure 'Change 1Y %' =
+			VAR LastDay = [Last Date]
+			VAR RefDay = CALCULATE(MAX('FX Daily'[date]), REMOVEFILTERS('Date'), 'Date'[Date] <= EDATE(LastDay, -12))
+			VAR RefRate = CALCULATE(AVERAGE('FX Daily'[mid]), REMOVEFILTERS('Date'), 'Date'[Date] = RefDay)
+			VAR Ratio = DIVIDE([Latest Rate], RefRate)
+			RETURN
+			    IF(NOT ISBLANK(Ratio), Ratio - 1)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: FX
+		lineageTag: 931f58cb-c5af-475b-8480-262574faa8bb
+
+	measure 'Period Start Rate' =
+			VAR FirstDay = MIN('FX Daily'[date])
+			RETURN
+			    CALCULATE(AVERAGE('FX Daily'[mid]), REMOVEFILTERS('Date'), 'Date'[Date] = FirstDay)
+		formatString: 0.0000
+		displayFolder: FX
+		lineageTag: 3dc75424-864b-43a2-841a-76a2f835692b
+
+	/// Change between the first and the last NBP table in the selected period.
+	measure 'Change in Period %' =
+			VAR Ratio = DIVIDE([Latest Rate], [Period Start Rate])
+			RETURN
+			    IF(NOT ISBLANK(Ratio), Ratio - 1)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: FX
+		lineageTag: d6b00ce5-7bda-4d56-b11d-88bc0b5c3b49
+
+	measure 'Period High' = MAX('FX Daily'[mid])
+		formatString: 0.0000
+		displayFolder: FX
+		lineageTag: 666a7ce5-6410-46f2-8762-7b067ce3617f
+
+	measure 'Period Low' = MIN('FX Daily'[mid])
+		formatString: 0.0000
+		displayFolder: FX
+		lineageTag: 46f73927-97cf-42ee-a6cc-b685b30ae8a0
+
+	/// Standard deviation of daily log returns x sqrt(252 trading days).
+	measure 'Volatility (annualised)' = STDEV.S('FX Daily'[log_return]) * SQRT(252)
+		formatString: 0.0%
+		displayFolder: FX
+		lineageTag: 4ed0a650-fd51-4cb4-b087-937d4aadc5eb
+
+	/// Rate indexed to 100 at the start of the selected period.
+	measure 'Rate Index' =
+			VAR FirstDay = CALCULATE(MIN('FX Daily'[date]), ALLSELECTED('Date'))
+			VAR BaseRate = CALCULATE(AVERAGE('FX Daily'[mid]), REMOVEFILTERS('Date'), 'Date'[Date] = FirstDay)
+			RETURN
+			    DIVIDE([Rate], BaseRate) * 100
+		formatString: 0.0
+		displayFolder: FX
+		lineageTag: ddfabba0-c9ba-4a8c-9bc9-0f095f3e071c
+
+	measure 'Data As Of' = "Data as of " & FORMAT(CALCULATE(MAX('FX Daily'[date]), REMOVEFILTERS()), "d mmm yyyy")
+		displayFolder: FX
+		lineageTag: 86eed392-6030-4b10-a0a3-f398b0e4b9d6
+
+	measure 'EUR Rate' = CALCULATE([Latest Rate], Currency[code] = "EUR")
+		formatString: 0.0000
+		displayFolder: FX\Majors
+		lineageTag: d608a8fe-467f-4c4f-a72d-9cc813061adf
+
+	measure 'EUR Change 1Y' = CALCULATE([Change 1Y %], Currency[code] = "EUR")
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: FX\Majors
+		lineageTag: 39e25d68-9aa1-413e-91ea-cffa593a4de0
+
+	measure 'USD Rate' = CALCULATE([Latest Rate], Currency[code] = "USD")
+		formatString: 0.0000
+		displayFolder: FX\Majors
+		lineageTag: e6b46aed-4d86-4975-992d-af5bad157906
+
+	measure 'USD Change 1Y' = CALCULATE([Change 1Y %], Currency[code] = "USD")
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: FX\Majors
+		lineageTag: 03332d13-0d90-4b1c-9474-9ac5f3aedfb8
+
+	measure 'CHF Rate' = CALCULATE([Latest Rate], Currency[code] = "CHF")
+		formatString: 0.0000
+		displayFolder: FX\Majors
+		lineageTag: 154270e0-4330-42be-9ed0-d2bb5be6f500
+
+	measure 'CHF Change 1Y' = CALCULATE([Change 1Y %], Currency[code] = "CHF")
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: FX\Majors
+		lineageTag: cab8d8c3-dffb-4111-be97-ecce0a06040c
+
+	measure 'GBP Rate' = CALCULATE([Latest Rate], Currency[code] = "GBP")
+		formatString: 0.0000
+		displayFolder: FX\Majors
+		lineageTag: 26935206-e9ce-403c-8607-efaab87e6bc6
+
+	measure 'GBP Change 1Y' = CALCULATE([Change 1Y %], Currency[code] = "GBP")
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: FX\Majors
+		lineageTag: 75cff857-2119-4646-8c14-fe724f6522a6
+
+	column date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 3743fd01-552e-4e08-b315-fcbf9251f85a
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column code
+		dataType: string
+		isHidden
+		lineageTag: 74de1d71-5c6b-4043-bc68-a6176d4ef894
+		summarizeBy: none
+		sourceColumn: code
+
+	column mid
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 75030b25-620b-4f00-9991-6d2f97122555
+		summarizeBy: none
+		sourceColumn: mid
+
+	column log_return
+		dataType: double
+		isHidden
+		formatString: 0.000000
+		lineageTag: 2c68f913-1068-43c4-9130-8e8f34f74b16
+		summarizeBy: none
+		sourceColumn: log_return
+
+	partition 'FX Daily' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(BaseUrl & "fact_fx_daily.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"date", type date}, {"code", type text}, {"mid", type number}, {"log_return", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,200 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "fx_daily.rate_majors": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FX Daily",
+			          "ConceptualProperty": "Rate (majors)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rate (PLN)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fx_daily.latest_rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FX Daily",
+			          "ConceptualProperty": "Latest Rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rate": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fx_daily.change_1d_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FX Daily",
+			          "ConceptualProperty": "Change 1D %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "1D": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fx_daily.change_1m_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FX Daily",
+			          "ConceptualProperty": "Change 1M %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "1M": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fx_daily.change_1y_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FX Daily",
+			          "ConceptualProperty": "Change 1Y %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "1Y": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fx_daily.rate": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FX Daily",
+			          "ConceptualProperty": "Rate"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rate (PLN)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fx_yearly.yearly_change_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "FX Yearly",
+			          "ConceptualProperty": "Yearly Change %"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Change vs PLN": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "gold_daily.gold_index_pln": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Gold Daily",
+			          "ConceptualProperty": "Gold Index PLN"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gold in PLN": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "gold_daily.gold_index_usd": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Gold Daily",
+			          "ConceptualProperty": "Gold Index USD"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gold in USD": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

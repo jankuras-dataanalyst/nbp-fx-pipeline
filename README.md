@@ -35,6 +35,17 @@ Key findings (data to 18 Dec 2026):
 ![Crisis impact](notebooks/figures/03_crisis_impact.png)
 ![Gold in PLN vs USD](notebooks/figures/07_gold_pln_vs_usd.png)
 
+## Power BI report
+
+**[Open the live report](https://app.powerbi.com/view?r=eyJrIjoiMzEyZTFkMjktOGIwOS00NDFmLWE3OTEtODBiOGEyNzc0MzllIiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9)**.
+The project is stored in [`powerbi/`](powerbi) as a Power BI Project (PBIP: TMDL model + PBIR report), so every
+query, relationship and DAX measure is readable and versioned in Git.
+
+- **Source:** the CSV exports in this repository, read directly from GitHub (Power Query `Web.Contents`), so the report follows the pipeline.
+- **Model:** star schema with `Currency` and `Date` dimensions; `FX Daily`, `Gold Daily` and `FX Yearly` facts.
+- **DAX:** latest rate, 1-day / 1-month / 1-year change, change in the selected period, high/low, annualised volatility, gold "zloty effect".
+- **Pages:** Overview (major currencies, all quoted currencies), Currency Explorer (any currency and period), Gold (PLN vs USD).
+
 ## Architecture
 
 ```mermaid
@@ -115,6 +126,7 @@ jupyter lab notebooks/fx_analysis.ipynb
 ├── .github/workflows/   update-data.yml (daily schedule), tests.yml (CI)
 ├── data/                stored data and exports (updated by the pipeline)
 ├── notebooks/           analysis notebook + exported figures
+├── powerbi/             Power BI project (PBIP)
 ├── sql/                 SQL analytics models (DuckDB)
 ├── src/nbp_pipeline/    extract · transform · validate · load · reference · export · pipeline
 └── tests/               pytest suite (no network needed)

@@ -1,0 +1,5 @@
+expression BaseUrl = "https://raw.githubusercontent.com/jankuras-dataanalyst/nbp-fx-pipeline/main/data/exports/" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 44ee87e2-9d16-4065-a880-bb6dca598eba
+
+	annotation PBI_ResultType = Text
+

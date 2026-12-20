@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "NBP FX Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "43ae8125-6b6f-4aa0-ac57-993cd929f165"
+  }
+}

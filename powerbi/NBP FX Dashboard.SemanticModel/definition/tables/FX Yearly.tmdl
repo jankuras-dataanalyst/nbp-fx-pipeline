@@ -1,0 +1,56 @@
+table 'FX Yearly'
+	lineageTag: 43ed63ba-b535-40aa-8c7a-4e65f5a4e13e
+
+	/// Year-end rate vs previous year-end rate (positive = zloty weakened).
+	measure 'Yearly Change %' = AVERAGE('FX Yearly'[change_yoy])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: FX
+		lineageTag: 95ef8cd1-e6d5-4127-abf0-3bf8b6123791
+
+	column code
+		dataType: string
+		isHidden
+		lineageTag: 5cb59727-aa5a-4abc-96c6-09bc9495ba01
+		summarizeBy: none
+		sourceColumn: code
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: b7b4dbd5-d06b-4988-9655-c7b8d2360566
+		summarizeBy: none
+		sourceColumn: year
+
+	column close_mid
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 9ee602ad-ede8-439c-9b62-9fbaf260dee0
+		summarizeBy: none
+		sourceColumn: close_mid
+
+	column change_yoy
+		dataType: double
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 01300ab1-a973-4bce-a088-3a2ae8d75587
+		summarizeBy: none
+		sourceColumn: change_yoy
+
+	column is_complete_year
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d512ac4e-60db-42b2-8067-b21c1f5ee138
+		summarizeBy: none
+		sourceColumn: is_complete_year
+
+	partition 'FX Yearly' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(BaseUrl & "fx_yearly_change.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"code", type text}, {"year", Int64.Type}, {"close_mid", type number}, {"change_yoy", type number}, {"is_complete_year", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

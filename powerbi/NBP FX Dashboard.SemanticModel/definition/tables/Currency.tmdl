@@ -1,0 +1,72 @@
+table Currency
+	lineageTag: 3e836a0e-5cb6-4452-b3d1-29d67780fbb7
+
+	column code
+		dataType: string
+		lineageTag: c025289f-dc40-4f85-accb-f1f638b3ccb6
+		summarizeBy: none
+		sourceColumn: code
+
+	column name_en
+		dataType: string
+		lineageTag: 83aadd5d-a4ac-4eb1-a1f7-8a8bca8f5ae1
+		summarizeBy: none
+		sourceColumn: name_en
+
+	column name_pl
+		dataType: string
+		lineageTag: c6c96b47-b1d3-46df-9748-f1dde974ce5d
+		summarizeBy: none
+		sourceColumn: name_pl
+
+	column first_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 48a8682a-3c3c-41aa-87b9-e2075e11d19c
+		summarizeBy: none
+		sourceColumn: first_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 588b796d-5744-4fc6-a165-dcf62c4330cc
+		summarizeBy: none
+		sourceColumn: last_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column observations
+		dataType: int64
+		formatString: #,0
+		lineageTag: e57eedc1-9fcd-4611-bdd1-45241e48386b
+		summarizeBy: none
+		sourceColumn: observations
+
+	column is_active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 308b16d8-5b4f-462a-8afc-98ffab7856d2
+		summarizeBy: none
+		sourceColumn: is_active
+
+	column is_major
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ec8c5f50-8d3e-4fb0-9f09-ace10f183fb1
+		summarizeBy: none
+		sourceColumn: is_major
+
+	partition Currency = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents(BaseUrl & "dim_currency.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"code", type text}, {"name_en", type text}, {"name_pl", type text}, {"first_date", type date}, {"last_date", type date}, {"observations", Int64.Type}, {"is_active", type logical}, {"is_major", type logical}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+
