@@ -93,7 +93,7 @@ def build_exports(con: duckdb.DuckDBPyConnection, export_dir: Path = config.EXPO
     for sql, csv_name in CSV_MODELS.items():
         _write_csv(results[sql], export_dir / csv_name)
 
-    fact_fx = con.execute("SELECT date, code, mid FROM fx_rates ORDER BY date, code").df()
+    fact_fx = run_model(con, "00_fact_fx_daily.sql")
     _write_csv(fact_fx, export_dir / "fact_fx_daily.csv")
 
     site = export_dir / "site"
