@@ -1,0 +1,3 @@
+# Same LF line endings on Windows and on the GitHub Actions runner (Linux),
+# so automated data commits never rewrite whole files.
+* text=auto eol=lf
