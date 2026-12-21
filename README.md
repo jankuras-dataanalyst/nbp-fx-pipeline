@@ -136,3 +136,11 @@ jupyter lab notebooks/fx_analysis.ipynb
 
 Data: © Narodowy Bank Polski, published via the NBP Web API.
 Author: **Jan Kuraś**, Data Analyst
+
+## License
+
+Code: [MIT License](LICENSE), © 2026 Jan Kuraś.
+
+Data in `data/` comes from the [NBP Web API](https://api.nbp.pl/) (© Narodowy Bank Polski), which is public and free to use. It is shared here only to show how the pipeline works.
+
+This is portfolio work, not financial or investment advice.
