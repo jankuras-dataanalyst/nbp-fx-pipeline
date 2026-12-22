@@ -1,54 +1,54 @@
 code,name_en,name_pl,first_date,last_date,observations,is_active,is_major
 ATS,Austrian schilling,szyling austriacki,2002-01-02,2002-02-28,42,False,False
-AUD,Australian dollar,dolar australijski,2002-01-02,2026-12-21,6309,True,False
+AUD,Australian dollar,dolar australijski,2002-01-02,2026-12-22,6310,True,False
 BEF,Belgian franc,frank belgijski,2002-01-02,2002-02-28,42,False,False
 BGN,Bulgarian lev,lew (Bułgaria),2007-04-04,2025-12-31,4732,False,False
-BRL,Brazilian real,real (Brazylia),2008-01-02,2026-12-21,4793,True,False
-CAD,Canadian dollar,dolar kanadyjski,2002-01-02,2026-12-21,6309,True,False
-CHF,Swiss franc,frank szwajcarski,2002-01-02,2026-12-21,6309,True,True
-CLP,Chilean peso,peso chilijskie,2011-08-31,2026-12-21,3862,True,False
-CNY,Chinese yuan renminbi,yuan renminbi (Chiny),2008-01-02,2026-12-21,4793,True,False
+BRL,Brazilian real,real (Brazylia),2008-01-02,2026-12-22,4794,True,False
+CAD,Canadian dollar,dolar kanadyjski,2002-01-02,2026-12-22,6310,True,False
+CHF,Swiss franc,frank szwajcarski,2002-01-02,2026-12-22,6310,True,True
+CLP,Chilean peso,peso chilijskie,2011-08-31,2026-12-22,3863,True,False
+CNY,Chinese yuan renminbi,yuan renminbi (Chiny),2008-01-02,2026-12-22,4794,True,False
 CYP,Cypriot pound,funt cypryjski,2003-01-07,2007-12-31,1262,False,False
-CZK,Czech koruna,korona czeska,2002-01-02,2026-12-21,6309,True,False
-DKK,Danish krone,korona duńska,2002-01-02,2026-12-21,6309,True,False
+CZK,Czech koruna,korona czeska,2002-01-02,2026-12-22,6310,True,False
+DKK,Danish krone,korona duńska,2002-01-02,2026-12-22,6310,True,False
 EEK,Estonian kroon,korona estońska,2002-01-02,2010-12-31,2280,False,False
 ESP,Spanish peseta,peseta hiszpańska,2002-01-02,2002-02-28,42,False,False
-EUR,Euro,euro,2002-01-02,2026-12-21,6309,True,True
+EUR,Euro,euro,2002-01-02,2026-12-22,6310,True,True
 FIM,Finnish markka,marka fińska,2002-01-02,2002-02-28,42,False,False
 FRF,French franc,frank francuski,2002-01-02,2002-02-15,33,False,False
-GBP,British pound,funt szterling,2002-01-02,2026-12-21,6309,True,True
+GBP,British pound,funt szterling,2002-01-02,2026-12-22,6310,True,True
 GRD,Greek drachma,drachma grecka,2002-01-02,2002-02-28,42,False,False
-HKD,Hong Kong dollar,dolar Hongkongu,2003-01-07,2026-12-21,6055,True,False
+HKD,Hong Kong dollar,dolar Hongkongu,2003-01-07,2026-12-22,6056,True,False
 HRK,Croatian kuna,kuna (Chorwacja),2008-01-02,2022-12-30,3792,False,False
-HUF,Hungarian forint,forint (Węgry),2002-01-02,2026-12-21,6309,True,False
-IDR,Indonesian rupiah,rupia indonezyjska,2008-01-02,2026-12-21,4793,True,False
+HUF,Hungarian forint,forint (Węgry),2002-01-02,2026-12-22,6310,True,False
+IDR,Indonesian rupiah,rupia indonezyjska,2008-01-02,2026-12-22,4794,True,False
 IEP,Irish pound,funt irlandzki,2002-01-02,2002-02-08,28,False,False
-ILS,Israeli new shekel,nowy izraelski szekel,2011-07-27,2026-12-21,3886,True,False
-INR,Indian rupee,rupia indyjska,2011-07-27,2026-12-21,3886,True,False
-ISK,Icelandic krona,korona islandzka,2008-01-02,2026-12-21,4793,True,False
+ILS,Israeli new shekel,nowy izraelski szekel,2011-07-27,2026-12-22,3887,True,False
+INR,Indian rupee,rupia indyjska,2011-07-27,2026-12-22,3887,True,False
+ISK,Icelandic krona,korona islandzka,2008-01-02,2026-12-22,4794,True,False
 ITL,Italian lira,lir włoski,2002-01-02,2002-02-28,42,False,False
-JPY,Japanese yen,jen (Japonia),2002-01-02,2026-12-21,6309,True,False
-KRW,South Korean won,won południowokoreański,2008-01-02,2026-12-21,4793,True,False
+JPY,Japanese yen,jen (Japonia),2002-01-02,2026-12-22,6310,True,False
+KRW,South Korean won,won południowokoreański,2008-01-02,2026-12-22,4794,True,False
 LTL,Lithuanian litas,lit litewski,2003-01-07,2014-12-31,3033,False,False
 LUF,Luxembourg franc,frank luksemburski,2002-01-02,2002-02-28,42,False,False
 LVL,Latvian lats,łat łotewski,2003-01-07,2013-12-31,2781,False,False
 MTL,Maltese lira,lira maltańska,2003-01-07,2007-12-31,1262,False,False
-MXN,Mexican peso,peso meksykańskie,2008-01-02,2026-12-21,4793,True,False
-MYR,Malaysian ringgit,ringgit (Malezja),2008-01-02,2026-12-21,4793,True,False
+MXN,Mexican peso,peso meksykańskie,2008-01-02,2026-12-22,4794,True,False
+MYR,Malaysian ringgit,ringgit (Malezja),2008-01-02,2026-12-22,4794,True,False
 NLG,Dutch guilder,gulden holenderski,2002-01-02,2002-01-25,18,False,False
-NOK,Norwegian krone,korona norweska,2002-01-02,2026-12-21,6309,True,False
-NZD,New Zealand dollar,dolar nowozelandzki,2008-01-02,2026-12-21,4793,True,False
-PHP,Philippine peso,peso filipińskie,2008-01-02,2026-12-21,4793,True,False
+NOK,Norwegian krone,korona norweska,2002-01-02,2026-12-22,6310,True,False
+NZD,New Zealand dollar,dolar nowozelandzki,2008-01-02,2026-12-22,4794,True,False
+PHP,Philippine peso,peso filipińskie,2008-01-02,2026-12-22,4794,True,False
 PTE,Portuguese escudo,escudo portugalskie,2002-01-02,2002-02-28,42,False,False
-RON,Romanian leu,lej rumuński,2007-04-04,2026-12-21,4979,True,False
+RON,Romanian leu,lej rumuński,2007-04-04,2026-12-22,4980,True,False
 RUB,Russian ruble,rubel rosyjski,2003-01-07,2022-03-08,4848,False,False
-SEK,Swedish krona,korona szwedzka,2002-01-02,2026-12-21,6309,True,False
-SGD,Singapore dollar,dolar singapurski,2008-01-02,2026-12-21,4793,True,False
+SEK,Swedish krona,korona szwedzka,2002-01-02,2026-12-22,6310,True,False
+SGD,Singapore dollar,dolar singapurski,2008-01-02,2026-12-22,4794,True,False
 SIT,Slovenian tolar,tolar słoweński,2003-01-07,2006-12-29,1010,False,False
 SKK,Slovak koruna,korona słowacka,2003-01-07,2008-12-31,1516,False,False
-THB,Thai baht,bat (Tajlandia),2008-01-02,2026-12-21,4793,True,False
-TRY,Turkish lira,lira turecka,2008-01-02,2026-12-21,4793,True,False
-UAH,Ukrainian hryvnia,hrywna (Ukraina),2003-01-07,2026-12-21,6055,True,False
-USD,US dollar,dolar amerykański,2002-01-02,2026-12-21,6309,True,True
-XDR,IMF Special Drawing Right (SDR),SDR (MFW),2002-01-02,2026-12-21,6309,True,False
-ZAR,South African rand,rand (Republika Południowej Afryki),2003-01-07,2026-12-21,6055,True,False
+THB,Thai baht,bat (Tajlandia),2008-01-02,2026-12-22,4794,True,False
+TRY,Turkish lira,lira turecka,2008-01-02,2026-12-22,4794,True,False
+UAH,Ukrainian hryvnia,hrywna (Ukraina),2003-01-07,2026-12-22,6056,True,False
+USD,US dollar,dolar amerykański,2002-01-02,2026-12-22,6310,True,True
+XDR,IMF Special Drawing Right (SDR),SDR (MFW),2002-01-02,2026-12-22,6310,True,False
+ZAR,South African rand,rand (Republika Południowej Afryki),2003-01-07,2026-12-22,6056,True,False
