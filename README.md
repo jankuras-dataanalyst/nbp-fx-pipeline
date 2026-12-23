@@ -37,7 +37,7 @@ Key findings (data to 18 Dec 2026):
 
 ## Power BI report
 
-**[Open the live report](https://app.powerbi.com/view?r=eyJrIjoiMzEyZTFkMjktOGIwOS00NDFmLWE3OTEtODBiOGEyNzc0MzllIiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9)**.
+**[Open the report online](https://app.powerbi.com/view?r=eyJrIjoiMzEyZTFkMjktOGIwOS00NDFmLWE3OTEtODBiOGEyNzc0MzllIiwidCI6IjA1YzZhY2MwLWY5MzktNDg0OC1hMzA5LTgyZjkyOWQ0MzQyMSJ9)**.
 The project is stored in [`powerbi/`](powerbi) as a Power BI Project (PBIP: TMDL model + PBIR report), so every
 query, relationship and DAX measure is readable and versioned in Git.
 
@@ -129,18 +129,20 @@ jupyter lab notebooks/fx_analysis.ipynb
 ├── powerbi/             Power BI project (PBIP)
 ├── sql/                 SQL analytics models (DuckDB)
 ├── src/nbp_pipeline/    extract · transform · validate · load · reference · export · pipeline
-└── tests/               pytest suite (no network needed)
+├── tests/               pytest suite (no network needed)
+└── requirements.txt     exact versions of the libraries used by the automatic runs
 ```
 
 ---
 
-Data: © Narodowy Bank Polski, published via the NBP Web API.
 Author: **Jan Kuraś**, Data Analyst
 
 ## License
 
-Code: [MIT License](LICENSE), © 2026 Jan Kuraś.
+Code (Python, SQL, notebooks and the Power BI project): [MIT License](LICENSE), © 2026 Jan Kuraś.
 
-Data in `data/` comes from the [NBP Web API](https://api.nbp.pl/) (© Narodowy Bank Polski), which is public and free to use. It is shared here only to show how the pipeline works.
+Data in `data/` is not covered by the MIT License. Source: Narodowy Bank Polski (National Bank of Poland), public [NBP Web API](https://api.nbp.pl/en.html),
+table A and gold prices. The time of the last download is in [`data/exports/site/metadata.json`](data/exports/site/metadata.json). The rates are stored as published;
+the tables in `data/exports/` (changes, averages, volatility, gold in EUR and USD) are my own calculations.
 
-This is portfolio work, not financial or investment advice.
+This is portfolio work, not financial or investment advice. It is not connected with or endorsed by NBP.
