@@ -39,7 +39,7 @@ jobs:
           cache: pip
 
       - name: Install
-        run: pip install --only-binary :all: -r requirements.txt
+        run: "pip install --only-binary :all: -r requirements.txt"
 
       - name: Test
         run: pytest -q
