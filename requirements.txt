@@ -1,0 +1,25 @@
+# Exact versions of the libraries used by the automatic runs on GitHub (.github/workflows).
+# Without this list every run would install the newest release of each library, so a broken
+# or hacked release could get into the run on the day it is published.
+# To update: change the versions, push, and check that the "Tests" run is green.
+
+# used by the pipeline
+duckdb==2.0.1
+pandas==3.1.2
+requests==2.34.2
+
+# used by the tests
+pytest==9.2.0
+
+# needed by the libraries above
+certifi==2026.11.20
+charset-normalizer==3.5.3
+idna==3.22
+iniconfig==2.3.1
+numpy==2.5.5
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.1
+python-dateutil==4.0.0
+tzdata==2026.6
+urllib3==2.8.1

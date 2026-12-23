@@ -19,28 +19,37 @@ concurrency:
   group: update-data
   cancel-in-progress: false
 
+env:
+  PYTHONPATH: src
+
 jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      # Actions are given by the exact commit: a tag such as "v7" can be moved, a commit cannot.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          # the key to the repository is used only in the last step, the libraries never see it
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.13"
           cache: pip
 
       - name: Install
-        run: pip install -e ".[dev]"
+        run: pip install --only-binary :all: -r requirements.txt
 
       - name: Test
         run: pytest -q
 
       - name: Run pipeline
-        run: nbp-pipeline ${{ inputs.full_refresh && '--full-refresh' || '' }}
+        run: python -m nbp_pipeline.pipeline ${{ inputs.full_refresh && '--full-refresh' || '' }}
 
       - name: Commit updated data
+        env:
+          TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -49,5 +58,5 @@ jobs:
             echo "No changes to commit."
           else
             git commit -m "data: NBP update $(date -u +%Y-%m-%d)"
-            git push
+            git push "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
           fi

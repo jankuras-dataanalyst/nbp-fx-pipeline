@@ -5,14 +5,27 @@ on:
     paths-ignore: ["data/**"]
   pull_request:
 
+# the tests only read the code, so this run may not change the repository
+permissions:
+  contents: read
+
+env:
+  PYTHONPATH: src
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      # Actions are given by the exact commit: a tag such as "v7" can be moved, a commit cannot.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.13"
           cache: pip
-      - run: pip install -e ".[dev]"
+
+      - run: pip install --only-binary :all: -r requirements.txt
       - run: pytest -v
