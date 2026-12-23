@@ -3,10 +3,10 @@
   "name": "ov_rate_chf",
   "position": {
     "x": 648,
-    "y": 86,
+    "y": 84,
     "z": 6000,
     "width": 298,
-    "height": 96,
+    "height": 88,
     "tabOrder": 6000
   },
   "visual": {

@@ -44,9 +44,9 @@ table 'Gold Daily'
 		displayFolder: Gold
 		lineageTag: 705079f8-1f8b-4d3d-8733-cfd4f217653d
 
-	/// Part of the gold return in PLN that comes from the zloty moving against the dollar.
-	measure 'Zloty Effect' = [Gold Change PLN %] - [Gold Change USD %]
-		formatString: +0.0%;-0.0%;0.0%
+	/// Part of the gold return in PLN that comes from the zloty moving against the dollar, in percentage points.
+	measure 'Zloty Effect' = 100 * ([Gold Change PLN %] - [Gold Change USD %])
+		formatString: +0.0 \p\p;-0.0 \p\p;0.0 \p\p
 		displayFolder: Gold
 		lineageTag: e564eba0-f139-4d88-be4d-8a181c87ef4b
 

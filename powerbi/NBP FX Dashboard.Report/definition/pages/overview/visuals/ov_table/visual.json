@@ -3,9 +3,9 @@
   "name": "ov_table",
   "position": {
     "x": 780,
-    "y": 270,
+    "y": 272,
     "z": 11000,
-    "height": 430,
+    "height": 428,
     "width": 480,
     "tabOrder": 11000
   },
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Currency.code",
-              "nativeQueryRef": "code"
+              "nativeQueryRef": "code",
+              "displayName": "Code"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "Currency.name_en",
-              "nativeQueryRef": "name_en"
+              "nativeQueryRef": "name_en",
+              "displayName": "Currency"
             },
             {
               "field": {
@@ -123,6 +125,21 @@
           }
         ]
       }
+    },
+    "objects": {
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [

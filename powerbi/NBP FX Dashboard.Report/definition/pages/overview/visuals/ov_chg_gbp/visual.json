@@ -3,10 +3,10 @@
   "name": "ov_chg_gbp",
   "position": {
     "x": 962,
-    "y": 190,
+    "y": 180,
     "z": 9000,
     "width": 298,
-    "height": 64,
+    "height": 82,
     "tabOrder": 9000
   },
   "visual": {

@@ -3,9 +3,9 @@
   "name": "ov_chg_eur",
   "position": {
     "x": 20,
-    "y": 190,
+    "y": 180,
     "z": 3000,
-    "height": 64,
+    "height": 82,
     "width": 298,
     "tabOrder": 3000
   },

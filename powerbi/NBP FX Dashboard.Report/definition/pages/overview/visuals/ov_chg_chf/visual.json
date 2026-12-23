@@ -3,10 +3,10 @@
   "name": "ov_chg_chf",
   "position": {
     "x": 648,
-    "y": 190,
+    "y": 180,
     "z": 7000,
     "width": 298,
-    "height": 64,
+    "height": 82,
     "tabOrder": 7000
   },
   "visual": {

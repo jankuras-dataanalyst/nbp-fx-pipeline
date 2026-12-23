@@ -3,9 +3,9 @@
   "name": "ov_chg_usd",
   "position": {
     "x": 334,
-    "y": 190,
+    "y": 180,
     "z": 5000,
-    "height": 64,
+    "height": 82,
     "width": 298,
     "tabOrder": 5000
   },

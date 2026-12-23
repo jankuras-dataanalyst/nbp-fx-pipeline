@@ -3,9 +3,9 @@
   "name": "ex_currency",
   "position": {
     "x": 640,
-    "y": 12,
+    "y": 8,
     "z": 1000,
-    "height": 62,
+    "height": 80,
     "width": 300,
     "tabOrder": 1000
   },
