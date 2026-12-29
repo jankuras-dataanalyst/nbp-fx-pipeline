@@ -1,0 +1,54 @@
+code,name_en,is_active,is_major
+ATS,Austrian schilling,False,False
+AUD,Australian dollar,True,False
+BEF,Belgian franc,False,False
+BGN,Bulgarian lev,False,False
+BRL,Brazilian real,True,False
+CAD,Canadian dollar,True,False
+CHF,Swiss franc,True,True
+CLP,Chilean peso,True,False
+CNY,Chinese yuan renminbi,True,False
+CYP,Cypriot pound,False,False
+CZK,Czech koruna,True,False
+DKK,Danish krone,True,False
+EEK,Estonian kroon,False,False
+ESP,Spanish peseta,False,False
+EUR,Euro,True,True
+FIM,Finnish markka,False,False
+FRF,French franc,False,False
+GBP,British pound,True,True
+GRD,Greek drachma,False,False
+HKD,Hong Kong dollar,True,False
+HRK,Croatian kuna,False,False
+HUF,Hungarian forint,True,False
+IDR,Indonesian rupiah,True,False
+IEP,Irish pound,False,False
+ILS,Israeli new shekel,True,False
+INR,Indian rupee,True,False
+ISK,Icelandic krona,True,False
+ITL,Italian lira,False,False
+JPY,Japanese yen,True,False
+KRW,South Korean won,True,False
+LTL,Lithuanian litas,False,False
+LUF,Luxembourg franc,False,False
+LVL,Latvian lats,False,False
+MTL,Maltese lira,False,False
+MXN,Mexican peso,True,False
+MYR,Malaysian ringgit,True,False
+NLG,Dutch guilder,False,False
+NOK,Norwegian krone,True,False
+NZD,New Zealand dollar,True,False
+PHP,Philippine peso,True,False
+PTE,Portuguese escudo,False,False
+RON,Romanian leu,True,False
+RUB,Russian ruble,False,False
+SEK,Swedish krona,True,False
+SGD,Singapore dollar,True,False
+SIT,Slovenian tolar,False,False
+SKK,Slovak koruna,False,False
+THB,Thai baht,True,False
+TRY,Turkish lira,True,False
+UAH,Ukrainian hryvnia,True,False
+USD,US dollar,True,True
+XDR,IMF Special Drawing Right (SDR),True,False
+ZAR,South African rand,True,False
